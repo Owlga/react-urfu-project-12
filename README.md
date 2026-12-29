@@ -1,16 +1,41 @@
-# React + Vite
+# Чат (Slack)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[![hexlet-check](https://github.com/Owlga/react-urfu-project-12/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Owlga/react-urfu-project-12/actions)
 
-Currently, two official plugins are available:
+Напишите real-time приложение на React, используя AJAX, REST, websockets, React (с хуками) + Zustand + TanStack Query + @mantine/form
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Учебный проект Хекслета: https://ru.hexlet.io/
+Как это должно работать: https://files.hexlet.app/a/ose685
 
-## React Compiler
+## ссылочка на деплой
+https://react-urfu-project-12-wxam.onrender.com/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Стек
 
-## Expanding the Oxlint configuration
+- JavaScript
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Установка
+
+<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+
+```bash
+git clone https://github.com/Owlga/react-urfu-project-12.git
+cd react-urfu-project-12
+```
+
+## Использование
+
+<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+
+---
+
+<details>
+<summary>Автоматические тесты Хекслета</summary>
+
+Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+
+</details>
+
+## О Хекслете
+
+[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
