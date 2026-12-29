@@ -8,11 +8,12 @@ export default defineConfig({
     proxy: {
       "/api": {
         target: "http://localhost:5001",
+        changeOrigin: true,
       },
       "/socket.io": {
-        target: "ws://localhost:5001",
-        ws: true,
-        rewriteWsOrigin: true,
+        target: "http://localhost:5001",   // HTTP, не ws://
+        ws: true,                          // проксировать и WebSocket-апгрейд
+        changeOrigin: true,
       },
     },
   },
