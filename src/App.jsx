@@ -1,6 +1,8 @@
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
-import LoginPage from "./LoginPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
 import {MantineProvider} from "@mantine/core";
+import HomePage from "./pages/HomePage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 
 function App() {
@@ -8,9 +10,9 @@ function App() {
         <MantineProvider>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<div>главная страница</div>}/>
+                    <Route path="/" element={<HomePage/>}/>
                     <Route path="/login" element={<LoginPage/>}/>
-                    <Route path="*" element={<div> Не найдено </div>}/>
+                    <Route path="*" element={<NotFoundPage/>}/>
                 </Routes>
             </BrowserRouter>
 
