@@ -6,7 +6,7 @@ const useMessages = () => {
     const token = useAuthStore((s) => s.token);
 
     return useQuery({
-        queryKey: ['messages'],
+        queryKey: ['messages', token],
         queryFn: () => getMessages(token)
     });
 };
