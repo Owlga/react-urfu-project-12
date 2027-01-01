@@ -8,7 +8,7 @@ import useAuthStore from '../store/auth.js'
 const MessageForm = ({ channelId }) => {
     const [body, setBody] = useState('')
     const inputRef = useRef(null)
-    const { token, username, logOut } = useAuthStore()
+    const { token, username, logout } = useAuthStore()
     const queryClient = useQueryClient()
 
     const mutation = useMutation({
@@ -19,7 +19,7 @@ const MessageForm = ({ channelId }) => {
             setBody('')
         },
         onError: (error) => {
-            if (error.status === 401) logOut()
+            if (error.status === 401) logout()
         },
     })
 
