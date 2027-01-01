@@ -1,31 +1,11 @@
-const request = async (method, path, { token, body } = {}) => {
-    const response = await fetch(`/api/v1${path}`, {
+const request = async (path, token, { method = 'GET', body } = {}) => {
+    const response = await fetch(`/api/v1/${path}`, {
         method,
         headers: {
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-            ...(body ? { 'Content-Type': 'application/json' } : {}),
-        },
-        ...(body ? { body: JSON.stringify(body) } : {}),
-    });
-    if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-    }
-    return response.json();
-};
-
-export {request};
-
-export const getChannels = (token) => request('GET', '/channels', { token });
-export const getMessages = (token) => request('GET', '/messages', { token });
-
-export const sendMessage = async (token, message) => {
-    const response = await fetch('/api/v1/messages', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`,
+            ...(body && { 'Content-Type': 'application/json' }),
         },
-        body: JSON.stringify(message),
+        body: body && JSON.stringify(body),
         signal: AbortSignal.timeout(5000),
     })
 
@@ -37,6 +17,13 @@ export const sendMessage = async (token, message) => {
 
     return response.json()
 }
+
+export const getChannels = (token) => request('channels', token)
+export const getMessages = (token) => request('messages', token)
+export const sendMessage = (token, body) => request('messages', token, { method: 'POST', body })
+export const createChannel = (token, name) => request('channels', token, { method: 'POST', body: { name } })
+export const renameChannel = (token, id, name) => request(`channels/${id}`, token, { method: 'PATCH', body: { name } })
+export const removeChannel = (token, id) => request(`channels/${id}`, token, { method: 'DELETE' })
 
 export const addMessage = (messages, message) => (
     messages.some(({ id }) => id === message.id) ? messages : [...messages, message]

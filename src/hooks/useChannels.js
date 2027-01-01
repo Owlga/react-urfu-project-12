@@ -6,8 +6,9 @@ const useChannels = () => {
     const token = useAuthStore((s) => s.token);
 
     return useQuery({
-        queryKey: ['channels'],
-        queryFn: () => getChannels(token)
+        queryKey: ['channels', token],
+        queryFn: () => getChannels(token),
+        retry: false,
     });
 };
 

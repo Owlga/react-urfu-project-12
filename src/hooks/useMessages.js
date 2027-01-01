@@ -7,7 +7,8 @@ const useMessages = () => {
 
     return useQuery({
         queryKey: ['messages', token],
-        queryFn: () => getMessages(token)
+        queryFn: () => getMessages(token),
+        retry: false,
     });
 };
 
