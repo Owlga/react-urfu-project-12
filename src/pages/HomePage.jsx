@@ -10,6 +10,7 @@ import useUiStore from '../store/ui.js'
 import useChannels from "../hooks/useChannels.js";
 import useMessages from "../hooks/useMessages.js";
 import {useTranslation} from "react-i18next";
+import {notifyError} from "../notifications.js";
 
 const MessageList = ({ messages }) => {
     const bottomRef = useRef(null)
@@ -40,8 +41,13 @@ const Chat = ({token, socket}) => {
     const error = channelsQuery.error ?? messagesQuery.error;
 
     useEffect(() => {
-        if (error?.status === 401) logout();
-    }, [error, logout]);
+        if (!error) return
+        if (error.status === 401) {
+            logout()
+            return
+        }
+        notifyError(t(error.status ? 'errors.loadFailed' : 'errors.network'), { id: 'load' })
+    }, [error, logout, t])
 
     const channels = channelsQuery.data;
     const allMessages = messagesQuery.data;
@@ -53,7 +59,7 @@ const Chat = ({token, socket}) => {
     const messages = allMessages.filter(({ channelId }) => channelId === current.id);
 
     return (
-        <Flex h="100dvh">
+        <Flex h="100%">
             <ChannelList channels={channels} currentId={current.id} />
             <Stack flex={1} p="md" miw={0} mih={0}>
                 <Title order={4}># {current.name}</Title>

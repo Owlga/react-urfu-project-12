@@ -6,8 +6,10 @@ import {Button, Group, Modal, Text, TextInput} from "@mantine/core";
 import {useTranslation} from "react-i18next";
 import {createChannel, removeChannel, renameChannel} from "../api.js";
 import {addItem, removeFromCache, renameInCache} from "../cache.js";
+import { notifySuccess } from '../notifications.js'
 
 const useChannelMutation = (mutationFn, onSuccess) => {
+    const {t} = useTranslation();
     const logout = useAuthStore((state) => state.logout);
     const closeModal = useUiStore((state) => state.closeModal);
 
@@ -86,6 +88,7 @@ const AddModal = ({channels}) => {
         (channel) => {
             queryClient.setQueryData(['channels', token], (old) => addItem(old, channel));
             setCurrentChannelId(channel.id);
+            notifySuccess(t('toasts.channelAdded'))
         },
     );
 
@@ -105,7 +108,10 @@ const RenameModal = ({channels, channel}) => {
     const queryClient = useQueryClient();
     const mutation = useChannelMutation(
         (name) => renameChannel(token, channel.id, name),
-        (updated) => renameInCache(queryClient, token, updated),
+        (updated) => {
+            renameInCache(queryClient, token, updated);
+            notifySuccess(t('toasts.channelRenamed'))
+        },
     );
 
     return (
@@ -126,7 +132,10 @@ const RemoveModal = ({channel}) => {
     const queryClient = useQueryClient();
     const mutation = useChannelMutation(
         () => removeChannel(token, channel.id),
-        () => removeFromCache(queryClient, token, channel.id),
+        () => {
+            removeFromCache(queryClient, token, channel.id);
+            notifySuccess(t('toasts.channelRemoved'))
+        },
     );
 
     const handleSubmit = (event) => {

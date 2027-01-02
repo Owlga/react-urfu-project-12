@@ -4,6 +4,7 @@ import { useForm } from '@mantine/form';
 import { Anchor, Button, PasswordInput, TextInput, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import useAuthStore from '../store/auth.js';
+import {notifyError} from "../notifications.js";
 
 function LoginPage() {
     const { t } = useTranslation();
@@ -20,23 +21,36 @@ function LoginPage() {
     });
 
     const handleSubmit = async (values) => {
-        setError(null);
+        setError(null)
+        setLoading(true)
+        try {
+            const response = await fetch('/api/v1/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(values),
+            })
 
-        const response = await fetch('/api/v1/login', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(values),
-        });
+            if (response.status === 401) {
+                setError(t('errors.auth'))
+                return
+            }
+            if (!response.ok) {
+                setError(t('errors.server'))
+                return
+            }
 
-        if (!response.ok) {
-            setError('login.error');
-            return;
+            logIn(await response.json())
+            navigate('/')
         }
+        catch {
+            notifyError(t('errors.network'), { id: 'network' })
+        }
+        finally {
+            setLoading(false)
+        }
+    }
 
-        const data = await response.json();
-        login(data.token, data.username);
-        navigate('/');
-    };
+
 
     return (
         <>

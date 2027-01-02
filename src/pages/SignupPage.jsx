@@ -4,6 +4,7 @@ import {useForm} from '@mantine/form';
 import {useTranslation} from 'react-i18next';
 import {Alert, Anchor, Button, Container, PasswordInput, Stack, Text, TextInput, Title} from '@mantine/core';
 import useAuthStore from '../store/auth.js';
+import {notifyError} from "../notifications.js";
 
 const SignupPage = () => {
     const {t} = useTranslation();
@@ -54,7 +55,7 @@ const SignupPage = () => {
             login(data.token, data.username);
             navigate('/');
         } catch {
-            setError('signup.errorNetwork');
+            notifyError(t('errors.network'));
         } finally {
             setLoading(false);
         }
