@@ -7,6 +7,7 @@ import {useTranslation} from "react-i18next";
 import {createChannel, removeChannel, renameChannel} from "../api.js";
 import {addItem, removeFromCache, renameInCache} from "../cache.js";
 import { notifySuccess } from '../notifications.js'
+import clean from '../profanity.js'
 
 const useChannelMutation = (mutationFn, onSuccess) => {
     const logout = useAuthStore((state) => state.logout);
@@ -44,8 +45,9 @@ const NameModal = ({title, initialName, channels, mutation, excludeId = null}) =
                 const lengthError = checkLength(trimmed);
                 if (lengthError) return lengthError;
 
+                const cleaned = clean(trimmed);
                 const duplicate = channels.some(
-                    (c) => c.name.toLowerCase() === trimmed.toLowerCase() && c.id !== excludeId,
+                    (c) => c.name.toLowerCase() === cleaned.toLowerCase() && c.id !== excludeId,
                 );
                 return duplicate ? t('channels.validation.duplicate') : null;
             },
@@ -54,7 +56,7 @@ const NameModal = ({title, initialName, channels, mutation, excludeId = null}) =
 
     return (
         <Modal opened onClose={closeModal} title={title}>
-            <form onSubmit={form.onSubmit(({name}) => !mutation.isPending && mutation.mutate(name.trim()))}>
+            <form onSubmit={form.onSubmit(({ name }) => !mutation.isPending && mutation.mutate(clean(name.trim())))}>
                 <TextInput
                     data-autofocus
                     aria-label={t('channels.name')}
