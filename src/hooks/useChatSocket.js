@@ -55,7 +55,7 @@ const useChatSocket = (socket, token) => {
             hideNotification('network')
             Object.entries(handlers).forEach(([event, handler]) => socket.off(event, handler))
         }
-    }, [socket, token, queryClient])
+    }, [socket, token, queryClient, t])
 
     return connected;
 }

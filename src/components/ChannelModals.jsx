@@ -9,7 +9,6 @@ import {addItem, removeFromCache, renameInCache} from "../cache.js";
 import { notifySuccess } from '../notifications.js'
 
 const useChannelMutation = (mutationFn, onSuccess) => {
-    const {t} = useTranslation();
     const logout = useAuthStore((state) => state.logout);
     const closeModal = useUiStore((state) => state.closeModal);
 

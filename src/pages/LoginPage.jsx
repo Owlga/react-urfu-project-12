@@ -32,11 +32,11 @@ function LoginPage() {
             })
 
             if (response.status === 401) {
-                setError(t('errors.auth'))
+                setError('errors.auth');
                 return
             }
             if (!response.ok) {
-                setError(t('errors.server'))
+                setError('errors.server');
                 return
             }
 
@@ -64,11 +64,13 @@ function LoginPage() {
                     label={t('login.username')}
                     key={form.key('username')}
                     {...form.getInputProps('username')}
+                    disabled={loading}
                 />
                 <PasswordInput
                     label={t('login.password')}
                     key={form.key('password')}
                     {...form.getInputProps('password')}
+                    disabled={loading}
                 />
                 <Button type="submit" mt="md">{t('login.submit')}</Button>
             </form>
