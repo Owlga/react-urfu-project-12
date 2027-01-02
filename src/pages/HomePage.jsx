@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate } from 'react-router-dom'
 import { Alert, Box, Flex, Loader, Stack, Text, Title } from '@mantine/core'
 import ChannelList from '../components/ChannelList.jsx'
 import ChannelModals from '../components/ChannelModals.jsx'
@@ -9,6 +9,7 @@ import useAuthStore from '../store/auth.js'
 import useUiStore from '../store/ui.js'
 import useChannels from "../hooks/useChannels.js";
 import useMessages from "../hooks/useMessages.js";
+import {useTranslation} from "react-i18next";
 
 const MessageList = ({ messages }) => {
     const bottomRef = useRef(null)
@@ -28,6 +29,7 @@ const MessageList = ({ messages }) => {
 }
 
 const Chat = ({token, socket}) => {
+    const { t } = useTranslation();
     const connected = useChatSocket(socket, token)
     const logout = useAuthStore((state) => state.logout);
     const currentChannelId = useUiStore((state) => state.currentChannelId);
@@ -44,7 +46,7 @@ const Chat = ({token, socket}) => {
     const channels = channelsQuery.data;
     const allMessages = messagesQuery.data;
 
-    if (error && (!channels || !allMessages)) return <Alert color="red">Не удалось загрузить данные</Alert>
+    if (error && (!channels || !allMessages)) return <Alert color="red">{t('errors.loadFailed')}</Alert>
     if (!channels || !allMessages) return <Loader m="xl" />
 
     const current = channels.find(({ id }) => id === currentChannelId) ?? channels[0];
@@ -56,7 +58,7 @@ const Chat = ({token, socket}) => {
             <Stack flex={1} p="md" miw={0} mih={0}>
                 <Title order={4}># {current.name}</Title>
                 <MessageList key={`list-${current.id}`} messages={messages} />
-                {!connected && <Alert color="yellow">Нет соединения. Переподключаемся...</Alert>}
+                {!connected && <Alert color="yellow">{t('connection.lost')}</Alert>}
                 <MessageForm key={`form-${current.id}`} channelId={current.id} />
             </Stack>
             <ChannelModals channels={channels} />

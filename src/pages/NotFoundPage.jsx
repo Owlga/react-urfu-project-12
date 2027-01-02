@@ -1,6 +1,10 @@
+import { useTranslation } from 'react-i18next';
+
 function NotFoundPage() {
+    const { t } = useTranslation();
+
     return (
-        <div> Не найдено </div>
+        <div>{t('notFound.title')}</div>
     )
 }
 

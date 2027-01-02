@@ -1,16 +1,22 @@
-import {useState} from 'react';
-import {Link, useNavigate} from 'react-router-dom';
-import {useForm} from '@mantine/form';
-import {Anchor, Button, PasswordInput, TextInput, Text} from '@mantine/core';
-import useAuthStore from "../store/auth.js";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useForm } from '@mantine/form';
+import { Anchor, Button, PasswordInput, TextInput, Text } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+import useAuthStore from '../store/auth.js';
 
 function LoginPage() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const login = useAuthStore((state) => state.login);
     const [error, setError] = useState(null);
 
     const form = useForm({
         initialValues: {username: '', password: ''},
+        validate: {
+            username: (v) => (!v.trim() ? t('login.validation.required') : null),
+            password: (v) => (!v ? t('login.validation.required') : null),
+        },
     });
 
     const handleSubmit = async (values) => {
@@ -23,33 +29,35 @@ function LoginPage() {
         });
 
         if (!response.ok) {
-            setError('Неверное имя пользователя или пароль');
+            setError('login.error');
             return;
         }
 
         const data = await response.json();
         login(data.token, data.username);
-
         navigate('/');
     };
 
     return (
         <>
+            {error && (
+                <Text c="red" mb="sm">{t(error)}</Text>
+            )}
             <form onSubmit={form.onSubmit(handleSubmit)}>
                 <TextInput
-                    label="Имя пользователя"
+                    label={t('login.username')}
                     key={form.key('username')}
                     {...form.getInputProps('username')}
                 />
                 <PasswordInput
-                    label="Пароль"
+                    label={t('login.password')}
                     key={form.key('password')}
                     {...form.getInputProps('password')}
                 />
-                <Button type="submit" mt="md">Войти</Button>
+                <Button type="submit" mt="md">{t('login.submit')}</Button>
             </form>
             <Text mt="md">
-                Нет аккаунта? <Anchor component={Link} to="/signup">Регистрация</Anchor>
+                {t('login.noAccount')} <Anchor component={Link} to="/signup">{t('login.toSignup')}</Anchor>
             </Text>
         </>
     );
