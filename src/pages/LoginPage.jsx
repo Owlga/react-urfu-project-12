@@ -40,8 +40,9 @@ function LoginPage() {
                 return
             }
 
-            login(await response.json())
-            navigate('/')
+            const data = await response.json();
+            login(data.token, data.username);
+            navigate('/');
         }
         catch {
             notifyError(t('errors.network'), { id: 'network' })
