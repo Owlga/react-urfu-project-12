@@ -11,6 +11,7 @@ function LoginPage() {
     const navigate = useNavigate();
     const login = useAuthStore((state) => state.login);
     const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false)
 
     const form = useForm({
         initialValues: {username: '', password: ''},
@@ -39,7 +40,7 @@ function LoginPage() {
                 return
             }
 
-            logIn(await response.json())
+            login(await response.json())
             navigate('/')
         }
         catch {
